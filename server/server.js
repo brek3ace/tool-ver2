@@ -3,7 +3,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3009;
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 const METADATA_FILE = path.join(UPLOAD_DIR, 'metadata.json');
 const QUIZ_FILE = path.join(__dirname, 'quiz.json');
