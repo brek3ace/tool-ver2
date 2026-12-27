@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Ctrl+S Source Zip Uploader",
+  "version": "1.0.0",
+  "description": "Bắt Ctrl+S để đóng gói source website (HTML, CSS, JS, ảnh) thành file ZIP, lưu về máy và upload lên API.",
+  "permissions": [
+    "downloads",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ctrl+S Source Zip Uploader"
+  }
+}

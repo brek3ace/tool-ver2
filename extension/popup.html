@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ctrl+S Source Zip Uploader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Ctrl+S ZIP Uploader</h1>
+    <p class="subtitle">Nhấn <strong>Ctrl + S</strong> trên trang web bất kỳ để lưu ZIP &amp; upload.</p>
+
+    <label class="field">
+      <span>API Upload URL</span>
+      <input type="url" id="apiUrl" placeholder="http://localhost:3000/upload" />
+    </label>
+
+    <label class="field">
+      <span>Thư mục lưu trong Downloads</span>
+      <input type="text" id="downloadFolder" placeholder="site-captures" />
+    </label>
+
+    <div class="checks">
+      <label class="check">
+        <input type="checkbox" id="saveLocally" />
+        <span>Lưu file ZIP về máy</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="uploadToApi" />
+        <span>Upload lên API</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="saveConfigBtn" class="btn secondary">Lưu cấu hình</button>
+      <button id="captureNowBtn" class="btn primary">Capture ngay</button>
+    </div>
+
+    <div id="statusBox" class="status"></div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

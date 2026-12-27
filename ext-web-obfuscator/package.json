@@ -1,0 +1,13 @@
+{
+  "name": "ext-obfuscator",
+  "version": "1.0.0",
+  "description": "Local web UI tool to select a Chrome extension folder and obfuscate its JavaScript files safely for Manifest V3.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "javascript-obfuscator": "^4.1.1"
+  }
+}

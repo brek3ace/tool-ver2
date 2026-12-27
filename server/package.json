@@ -1,0 +1,13 @@
+{
+  "name": "ext-testing-upload-server",
+  "version": "1.0.0",
+  "description": "Local dev server to receive zipped website source uploads from the Chrome extension",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}

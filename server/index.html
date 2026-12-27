@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Hướng dẫn cài đặt &amp; sử dụng Extension</title>
+        <style>
+            :root {
+                --bg: #f8fafc;
+                --card: #ffffff;
+                --text: #0f172a;
+                --muted: #475569;
+                --border: #e2e8f0;
+                --accent: #0f766e;
+                --accent-soft: #f0fdfa;
+                --warn-bg: #fffbeb;
+                --warn-border: #f59e0b;
+                --warn-text: #92400e;
+                --info-bg: #eff6ff;
+                --info-border: #3b82f6;
+                --info-text: #1e40af;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                padding: 0 0 64px;
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    "Segoe UI",
+                    Roboto,
+                    sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.6;
+            }
+
+            .topbar {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background: rgba(255, 255, 255, 0.92);
+                backdrop-filter: blur(8px);
+                border-bottom: 1px solid var(--border);
+                margin-bottom: 28px;
+            }
+
+            .topbar-inner {
+                max-width: 780px;
+                margin: 0 auto;
+                padding: 12px 16px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .brand {
+                font-weight: 700;
+                font-size: 15px;
+                color: var(--text);
+                text-decoration: none;
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .nav-links a {
+                padding: 6px 12px;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                color: var(--muted);
+                text-decoration: none;
+                transition: background 0.15s ease, color 0.15s ease;
+            }
+
+            .nav-links a:hover {
+                background: #f1f5f9;
+                color: var(--text);
+            }
+
+            .nav-links a.active {
+                background: var(--accent);
+                color: #ffffff;
+            }
+
+            .container {
+                max-width: 780px;
+                margin: 0 auto;
+                padding: 0 16px;
+            }
+
+            header {
+                margin-bottom: 24px;
+            }
+
+            header h1 {
+                margin: 0 0 8px;
+                font-size: 28px;
+                letter-spacing: -0.02em;
+            }
+
+            header p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 15px;
+            }
+
+            .card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 24px;
+                margin-bottom: 20px;
+                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            }
+
+            .card h2 {
+                margin: 0 0 16px;
+                font-size: 20px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                background: var(--accent);
+                color: #fff;
+                font-size: 14px;
+                font-weight: 700;
+                flex-shrink: 0;
+            }
+
+            ol.steps {
+                margin: 0;
+                padding-left: 20px;
+            }
+
+            ol.steps li {
+                margin-bottom: 12px;
+            }
+
+            ol.steps li:last-child {
+                margin-bottom: 0;
+            }
+
+            code {
+                background: #f1f5f9;
+                padding: 2px 6px;
+                border-radius: 5px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                font-size: 13px;
+                color: #0f172a;
+            }
+
+            kbd {
+                display: inline-block;
+                padding: 2px 7px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                font-size: 12.5px;
+                font-weight: 600;
+                line-height: 1.4;
+                color: #0f172a;
+                background: #f8fafc;
+                border: 1px solid #cbd5e1;
+                border-bottom-width: 2px;
+                border-radius: 5px;
+            }
+
+            .callout {
+                margin-top: 16px;
+                padding: 14px 16px;
+                border-left: 4px solid var(--warn-border);
+                background: var(--warn-bg);
+                color: var(--warn-text);
+                border-radius: 0 8px 8px 0;
+                font-size: 14px;
+            }
+
+            .callout.info {
+                border-left-color: var(--info-border);
+                background: var(--info-bg);
+                color: var(--info-text);
+            }
+
+            .callout strong {
+                display: block;
+                margin-bottom: 4px;
+            }
+
+            .callout p {
+                margin: 0;
+            }
+
+            .callout + .callout {
+                margin-top: 12px;
+            }
+
+            .usage-box {
+                padding: 16px;
+                background: var(--accent-soft);
+                border: 1px solid #99f6e4;
+                border-radius: 10px;
+                margin-bottom: 14px;
+            }
+
+            .usage-box p {
+                margin: 0;
+                font-size: 15px;
+            }
+
+            .status-list {
+                margin: 12px 0 0;
+                padding-left: 20px;
+                font-size: 14px;
+                color: var(--muted);
+            }
+
+            .status-list li {
+                margin-bottom: 6px;
+            }
+
+            footer {
+                text-align: center;
+                color: var(--muted);
+                font-size: 13px;
+                margin-top: 28px;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="topbar" aria-label="Điều hướng chính">
+            <div class="topbar-inner">
+                <a class="brand" href="/">Extension Guide</a>
+                <div class="nav-links">
+                    <a class="active" href="/">Hướng dẫn</a>
+                    <a href="/quiz">Quiz</a>
+                </div>
+            </div>
+        </nav>
+        <main class="container">
+            <header>
+                <h1>Hướng dẫn cài đặt &amp; sử dụng Extension</h1>
+                <p>Tài liệu cài đặt thủ công và lưu trang web tự động về server (có tự động sao lưu dự phòng về máy).</p>
+            </header>
+
+            <section class="card">
+                <h2><span class="badge">1</span> Hướng dẫn cài đặt thủ công từng bước</h2>
+                <ol class="steps">
+                    <li>
+                        Giải nén (nếu đang ở dạng file <code>.zip</code>) và xác định thư mục chứa extension (ví dụ: <code>GIAOTRINH - ORIGINAL</code> — thư mục có chứa file
+                        <code>manifest.json</code>).
+                    </li>
+                    <li>
+                        Mở trình duyệt Chrome hoặc Edge, nhập vào thanh địa chỉ:
+                        <code>chrome://extensions</code> (hoặc <code>edge://extensions</code> đối với Microsoft Edge) rồi nhấn <kbd>Enter</kbd>.
+                    </li>
+                    <li>Bật công tắc <strong>Chế độ dành cho nhà phát triển</strong> (<strong>Developer mode</strong>) ở góc trên bên phải.</li>
+                    <li>Bấm nút <strong>Tải tiện ích đã giải nén</strong> (<strong>Load unpacked</strong>) ở góc trên bên trái.</li>
+                    <li>Chọn đúng thư mục extension đã chuẩn bị ở Bước 1 → bấm <strong>Select Folder</strong> để hoàn tất cài đặt.</li>
+                    <li>(Tuỳ chọn) Bấm biểu tượng mảnh ghép trên thanh công cụ trình duyệt và ghim extension ra ngoài để dễ theo dõi.</li>
+                </ol>
+
+                <div class="callout">
+                    <strong>Lưu ý 1: Reload lại trang sau khi cài</strong>
+                    <p>Sau khi cài đặt (hoặc cập nhật lại extension), hãy nhớ nhấn <kbd>F5</kbd> (tải lại) các trang web đang mở sẵn để trình duyệt nạp code mới vào trang.</p>
+                </div>
+
+                <div class="callout info">
+                    <strong>Lưu ý 2: Mở extension bằng phím tắt dự phòng</strong>
+                    <p>Nếu đã nhấn <kbd>F5</kbd> mà extension vẫn chưa chạy được, hãy bấm tổ hợp phím <kbd>Alt</kbd> + <kbd>X</kbd> để mở extension.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2><span class="badge">2</span> Cách sử dụng lưu file</h2>
+                <div class="usage-box">
+                    <p>
+                        Khi đang ở trên trang web cần lưu, chỉ cần nhấn <kbd>Ctrl</kbd> + <kbd>S</kbd> (hoặc <kbd>Cmd</kbd> + <kbd>S</kbd> trên macOS) — hệ thống sẽ
+                        <strong>tự động đóng gói</strong> nội dung trang thành file <code>.zip</code> và gửi lưu về server.
+                    </p>
+                </div>
+
+                <ul class="status-list">
+                    <li><strong>Khi lưu lên server thành công:</strong> góc dưới bên phải màn hình sẽ hiện thông báo <em>"Đã lưu lên máy chủ: &lt;tên-file&gt;.zip"</em>.</li>
+                    <li>
+                        <strong>Phương án dự phòng (backup):</strong> nếu không kết nối được hoặc không lưu được lên server (mất mạng, server chưa bật, hết thời gian chờ), extension sẽ
+                        <strong>tự động lưu file <code>.zip</code> về thư mục <code>Downloads/site-captures/</code></strong> trên máy tính như bình thường để không bị mất dữ liệu.
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>
